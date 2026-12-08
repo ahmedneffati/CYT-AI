@@ -1,0 +1,41 @@
+### Tester l'API depuis VS Code avec l'extension "REST Client"
+@api = http://localhost:5000/api
+
+### Santé
+GET {{api}}/health
+
+### Démos
+GET {{api}}/demos
+
+### Une démo
+GET {{api}}/demos/zitouna
+
+### Envoyer une demande de devis
+POST {{api}}/leads
+Content-Type: application/json
+
+{
+  "name": "Test Client",
+  "email": "test@example.com",
+  "phone": "+216 00 000 000",
+  "service": "Application web",
+  "message": "Je voudrais une plateforme de réservation en ligne."
+}
+
+### Connexion admin (identifiants lus dans server/.env ; le token est récupéré automatiquement dans @token)
+# @name login
+POST {{api}}/auth/login
+Content-Type: application/json
+
+{ "email": "{{$dotenv ADMIN_EMAIL}}", "password": "{{$dotenv ADMIN_PASSWORD}}" }
+
+###
+@token = {{login.response.body.token}}
+
+### Liste des demandes (admin)
+GET {{api}}/leads
+Authorization: Bearer {{token}}
+
+### Statistiques (admin)
+GET {{api}}/stats
+Authorization: Bearer {{token}}
