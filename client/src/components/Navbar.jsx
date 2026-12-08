@@ -28,7 +28,7 @@ export default function Navbar() {
     <div className={`navbar${stuck ? ' stuck' : ''}${open ? ' open' : ''}`}>
       <div className="wrap">
         <nav className="fu">
-          <Link className="logo" to="/" aria-label="CYT AI, accueil">
+          <Link className="logo" to="/" aria-label="CYT IA, accueil">
             <Logo size={38} animated />
           </Link>
           <div className="links">

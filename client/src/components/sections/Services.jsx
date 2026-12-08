@@ -13,7 +13,7 @@ export default function Services() {
           Tout votre projet digital, <em>une seule équipe</em>
         </h2>
         <p className="pp" style={{ '--d': '.25s' }}>
-          De la conception à la mise en ligne, CYT AI couvre chaque brique technologique de votre entreprise.
+          De la conception à la mise en ligne, CYT IA couvre chaque brique technologique de votre entreprise.
         </p>
       </div>
       <div className="sgrid">

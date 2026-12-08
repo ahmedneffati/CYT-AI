@@ -1,6 +1,6 @@
-# CYT AI — Site web (MERN)
+# CYT IA — Site web (MERN)
 
-Site vitrine + page Démos + espace admin pour **CYT AI**, avec la stack **MERN** :
+Site vitrine + page Démos + espace admin pour **CYT IA**, avec la stack **MERN** :
 
 | Couche | Technologie | Dossier |
 |---|---|---|

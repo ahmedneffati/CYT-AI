@@ -171,7 +171,7 @@ export default function Demos() {
 
       <footer className="dp-foot">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} CYT AI. Tous droits réservés.</span>
+          <span>© {new Date().getFullYear()} CYT IA. Tous droits réservés.</span>
           <span>Projets, prix et données de démonstration.</span>
         </div>
       </footer>

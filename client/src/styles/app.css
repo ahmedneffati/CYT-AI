@@ -1,17 +1,12 @@
 /* ===== Styles propres à la version React (logo, pages Démos, admin, 404) ===== */
 
-/* Logo Neural Path */
-.lg{display:inline-flex;align-items:center;gap:.45em;line-height:1}
-.lg-word{font-family:Outfit,sans-serif;font-weight:800;letter-spacing:.01em;color:#000000;white-space:nowrap}
-.lg-word.on-dark{color:#fff}
-.lg-tile{display:inline-flex;align-items:center;justify-content:center;background:#0B1020;flex:none}
-@keyframes lgDraw{0%{stroke-dashoffset:120}40%,100%{stroke-dashoffset:0}}
-@keyframes lgPop{0%,32%{opacity:0}45%,100%{opacity:1}}
-@keyframes lgPulse{0%,100%{opacity:1}50%{opacity:.45}}
-.lg-anim .lg-draw{stroke-dasharray:120;animation:lgDraw 1.6s ease-out both}
-.lg-anim .lg-nodes{animation:lgPop 1.6s ease-out both}
-.lg-anim .lg-core{animation:lgPulse 1.8s ease-in-out 1.6s infinite}
+/* Logo CYT IA (<img>, hauteur fixée par la prop size) */
+.lg{display:block;width:auto;aspect-ratio:1200/545;flex:none;align-self:flex-start;user-select:none}
+@keyframes lgFade{from{opacity:0}to{opacity:1}}
+.lg-anim{animation:lgFade .6s ease-out both}
+@media (prefers-reduced-motion:reduce){.lg-anim{animation:none}}
 .navbar .logo,.nb-logo{display:inline-flex;align-items:center}
+.navbar .logo .lg{align-self:center}
 
 /* Bouton générique */
 button.pill{border:0;cursor:pointer;font-family:Inter,sans-serif}
@@ -104,8 +99,3 @@ button.pill:disabled{opacity:.6;cursor:wait;transform:none}
 .nf{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:40px 20px}
 .nf h1{font:800 clamp(64px,12vw,140px)/1 Outfit;letter-spacing:-.04em}
 .nf h1 span{color:var(--or)}
-
-/* Logo dans le footer (le footer stylise tous ses <span>) */
-.fg .lg{display:inline-flex!important;margin:0!important;color:#fff}
-.fg .lg-word{display:inline!important;font-size:inherit!important;color:#fff!important;margin:0!important}
-.fg .lg + span{margin-top:14px}

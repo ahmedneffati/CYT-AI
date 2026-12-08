@@ -12,8 +12,8 @@ export default function About() {
       </div>
       <div>
       <span className="badge pp" style={{ "--d": ".15s" }}><i></i>Qui sommes-nous</span>
-      <h2 className="pp" style={{ "--d": ".25s" }}>CYT AI, votre partenaire <em>tech &amp; IA</em></h2>
-      <p className="pp" style={{ "--d": ".35s" }}>CYT AI accompagne les entreprises, startups et institutions dans leur transformation digitale : on conçoit des applications, des sites et des solutions intelligentes qui font gagner du temps et attirent des clients.</p>
+      <h2 className="pp" style={{ "--d": ".25s" }}>CYT IA, votre partenaire <em>tech &amp; IA</em></h2>
+      <p className="pp" style={{ "--d": ".35s" }}>CYT IA accompagne les entreprises, startups et institutions dans leur transformation digitale : on conçoit des applications, des sites et des solutions intelligentes qui font gagner du temps et attirent des clients.</p>
       <p className="pp" style={{ "--d": ".45s" }}>Développement web et mobile, intelligence artificielle, objets connectés, cybersécurité, DevOps et data : toutes les compétences d’un projet numérique réunies dans une seule équipe.</p>
       <div className="hl">
       <div className="pp" style={{ "--d": ".5s" }}><span className="ck"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1463F3" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10" /></svg></span>Un interlocuteur unique, de l’idée au lancement</div>
