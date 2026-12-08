@@ -2,6 +2,7 @@
   "name": "cyt-ai",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Site web CYT AI — MERN stack (MongoDB, Express, React, Node.js)",
   "scripts": {
     "install:all": "npm install && npm install --prefix server && npm install --prefix client",

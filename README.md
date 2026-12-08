@@ -72,6 +72,89 @@ npm start                          # Express sert l'API + le site sur le port 50
 ```
 Hébergeurs possibles : un VPS (Node + PM2 + Nginx), Render, Railway… avec MongoDB Atlas.
 
+## 7. Déployer sur Vercel
+
+Le site React et l'API Express sont servis sur le **même domaine** :
+
+- Vercel compile `client/` et sert `client/dist` ;
+- toutes les routes `/api/*` passent par une seule fonction serverless, `api/index.js`, qui charge l'app Express de `server/` ;
+- `vercel.json` contient déjà les commandes d'installation et de build ainsi que les redirections (`/api/*` vers la fonction, le reste vers `index.html` pour React Router).
+
+### 7.1 Base de données MongoDB Atlas
+
+1. Créez un cluster gratuit (M0) sur https://www.mongodb.com/atlas.
+2. **Database Access** : créez un utilisateur avec le rôle *Read and write to any database*.
+3. **Network Access** : ajoutez `0.0.0.0/0`, car les fonctions Vercel n'ont pas d'adresse IP fixe. La protection repose alors sur le mot de passe : choisissez-le long et aléatoire.
+4. Dans **Connect › Drivers**, copiez la chaîne de connexion et ajoutez le nom de la base avant le `?`, par exemple :
+   `mongodb+srv://<utilisateur>:<mot_de_passe>@<cluster>.mongodb.net/cyt-ai?retryWrites=true&w=majority`
+   Si le mot de passe contient des caractères spéciaux (`@ : / ? #`…), encodez-les (par exemple `@` devient `%40`).
+
+### 7.2 Importer le projet
+
+1. Sur https://vercel.com : **Add New › Project**, puis importez le dépôt GitHub.
+2. Laissez *Root Directory* sur `./` et *Framework Preset* sur **Other**. Ne remplissez pas les commandes : celles de `vercel.json` s'appliquent.
+
+### 7.3 Variables d'environnement
+
+Dans **Settings › Environment Variables**, pour l'environnement *Production* (et *Preview* si vous l'utilisez) :
+
+| Variable | Valeur |
+|---|---|
+| `MONGODB_URI` | la chaîne Atlas de l'étape 7.1 |
+| `JWT_SECRET` | une longue chaîne aléatoire : `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
+| `CLIENT_URL` | l'adresse du site, par exemple `https://cyt-ai.vercel.app`. Plusieurs adresses possibles, séparées par des virgules (par exemple avec un domaine perso) |
+| `NODE_ENV` | `production` |
+
+Notes :
+
+- Ces valeurs ne vont **que** dans Vercel, jamais dans un fichier du dépôt.
+- `ADMIN_EMAIL` et `ADMIN_PASSWORD` ne servent qu'au seed (étape 7.4) : inutile de les ajouter sur Vercel.
+- `CORS` accepte toujours l'adresse du site lui-même : les URL de preview `*.vercel.app` fonctionnent sans les ajouter.
+- Avec `NODE_ENV=production`, npm n'installe normalement pas les `devDependencies`. C'est pourquoi `vercel.json` utilise `npm install --include=dev` pour le client : Vite en a besoin pour compiler.
+- Après toute modification d'une variable : **Deployments › … › Redeploy**.
+
+### 7.4 Remplir la base Atlas (seed)
+
+Le seed se lance depuis votre ordinateur, vers la base Atlas. `ADMIN_EMAIL` et `ADMIN_PASSWORD` sont lus dans `server/.env`. Une variable définie dans le terminal est prioritaire sur `server/.env`.
+
+PowerShell :
+
+```powershell
+$env:MONGODB_URI = "mongodb+srv://<utilisateur>:<mot_de_passe>@<cluster>.mongodb.net/cyt-ai"
+npm run seed
+Remove-Item Env:MONGODB_URI
+```
+
+Bash :
+
+```bash
+MONGODB_URI="mongodb+srv://<utilisateur>:<mot_de_passe>@<cluster>.mongodb.net/cyt-ai" npm run seed
+```
+
+Le seed peut être relancé sans risque : il met à jour les 6 démos, et met à jour le mot de passe admin s'il a changé.
+
+### 7.5 Vérifications après déploiement
+
+1. `https://<votre-projet>.vercel.app/api/health` affiche `{"ok":true,"db":"connecté",…}`.
+2. `https://<votre-projet>.vercel.app/api/demos` affiche la liste des 6 démos.
+3. Les pages `/`, `/demos` et `/admin/login` s'affichent, **y compris après un rechargement** (F5).
+4. La connexion sur `/admin/login` fonctionne, et une demande envoyée par le formulaire de contact apparaît dans le tableau de bord.
+
+En cas d'erreur, ouvrez **Deployments › (dernier déploiement) › Logs** :
+
+| Symptôme | Cause probable |
+|---|---|
+| `500` avec `"code":"DB_UNAVAILABLE"` | `MONGODB_URI` incorrecte, mot de passe mal encodé, ou `0.0.0.0/0` absent de *Network Access* |
+| `500` avec `"code":"CONFIG_MISSING"` | `JWT_SECRET` non défini sur Vercel |
+| Build en échec, `vite: not found` | commande d'installation modifiée dans l'interface Vercel : laissez celle de `vercel.json` |
+| Page 404 en rechargeant `/demos` | les `rewrites` de `vercel.json` ont été retirés |
+
+Bon à savoir :
+
+- Le premier appel après une période d'inactivité est plus lent (démarrage de la fonction et connexion à Atlas). La connexion est ensuite réutilisée.
+- Les limites anti-spam (5 envois de formulaire / 15 min, 10 tentatives de connexion / 15 min) sont comptées par instance de fonction : elles sont moins strictes que sur un serveur unique.
+- `vercel env pull` et `vercel link` créent `.env.local` et `.vercel/` : ces deux fichiers sont exclus par `.gitignore`.
+
 ---
 
 ## Structure
@@ -79,6 +162,8 @@ Hébergeurs possibles : un VPS (Node + PM2 + Nginx), Render, Railway… avec Mon
 ```
 cyt-ai/
 ├─ package.json            scripts globaux (dev, seed, build, start)
+├─ vercel.json             déploiement Vercel (build, redirections, fonction)
+├─ api/index.js            fonction serverless Vercel → app Express
 ├─ server/
 │  ├─ .env.example
 │  ├─ api.http             requêtes de test (extension REST Client)
