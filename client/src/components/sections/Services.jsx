@@ -13,7 +13,7 @@ export default function Services() {
           Tout votre projet digital, <em>une seule équipe</em>
         </h2>
         <p className="pp" style={{ '--d': '.25s' }}>
-          De la conception à la mise en ligne, CYT IA couvre chaque brique technologique de votre entreprise.
+          De la conception à la mise en ligne, CYT AI couvre chaque brique technologique de votre entreprise.
         </p>
       </div>
       <div className="sgrid">
@@ -22,7 +22,7 @@ export default function Services() {
             <span className="ico" style={{ background: s.bg }}>
               <Icon name={s.icon} color={s.color} />
             </span>
-            <small style={{ color: s.color }}>{s.eyebrow}</small>
+            <small style={{ color: `color-mix(in srgb, ${s.color} 75%, var(--navy))` }}>{s.eyebrow}</small>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
             <ul>
@@ -35,7 +35,7 @@ export default function Services() {
                 </li>
               ))}
             </ul>
-            <Link className="more2" to={`/?service=${encodeURIComponent(s.service)}#contact`} style={{ color: s.color }}>
+            <Link className="more2" to={`/?service=${encodeURIComponent(s.service)}#contact`} style={{ color: `color-mix(in srgb, ${s.color} 75%, var(--navy))` }}>
               En savoir plus →
             </Link>
           </div>

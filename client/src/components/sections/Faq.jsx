@@ -3,7 +3,7 @@ import { api } from '../../lib/api.js';
 import { FAQ } from '../../lib/content.js';
 
 const Arrow = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121826" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
@@ -31,8 +31,8 @@ export default function Faq() {
         <div>
           <h2>
             Une question ?
-            <svg style={{ position: 'absolute', margin: '-22px 0 0 6px' }} width="26" height="22" viewBox="0 0 26 22" fill="none" aria-hidden="true">
-              <path d="M4 18 L10 6 M14 20 L22 10" stroke="#FF6B2C" strokeWidth="2.5" strokeLinecap="round" />
+            <svg style={{ position: 'absolute', margin: '-22px 0 0 6px' }} width="26" height="22" viewBox="0 0 26 22" fill="none" aria-hidden="true"><defs><linearGradient id="cyt-grad-faq-1" x1="0" y1="0" x2="26" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stopColor="#FFC20E" /><stop offset=".45" stopColor="#FF7A1A" /><stop offset=".75" stopColor="#E52AC6" /><stop offset="1" stopColor="#6A12E8" /></linearGradient></defs>
+              <path d="M4 18 L10 6 M14 20 L22 10" stroke="url(#cyt-grad-faq-1)" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
           </h2>
           <p style={{ color: 'var(--mut)', fontSize: 15, margin: '14px 0 0' }}>

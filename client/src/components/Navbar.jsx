@@ -28,8 +28,8 @@ export default function Navbar() {
     <div className={`navbar${stuck ? ' stuck' : ''}${open ? ' open' : ''}`}>
       <div className="wrap">
         <nav className="fu">
-          <Link className="logo" to="/" aria-label="CYT IA, accueil">
-            <Logo size={38} animated />
+          <Link className="logo" to="/" aria-label="CYT AI, accueil">
+            <Logo size={40} animated />
           </Link>
           <div className="links">
             <Link className={pathname === '/' ? 'on' : ''} to="/" onClick={() => setOpen(false)}>
@@ -53,7 +53,7 @@ export default function Navbar() {
             ))}
           </div>
           <button className="burger" type="button" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121826" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
               {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
             </svg>
           </button>

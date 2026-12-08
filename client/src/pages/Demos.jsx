@@ -50,7 +50,7 @@ function Preview({ demo, onClose }) {
           </button>
         </div>
         <button className="mx" type="button" ref={closeBtn} onClick={onClose} aria-label="Fermer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121826" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--navy)" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>
@@ -171,7 +171,7 @@ export default function Demos() {
 
       <footer className="dp-foot">
         <div className="wrap">
-          <span>© {new Date().getFullYear()} CYT IA. Tous droits réservés.</span>
+          <span>© {new Date().getFullYear()} CYT AI. Tous droits réservés.</span>
           <span>Projets, prix et données de démonstration.</span>
         </div>
       </footer>

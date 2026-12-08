@@ -26,7 +26,7 @@ export default function Login() {
   return (
     <div className="login">
       <form onSubmit={submit}>
-        <Logo size={40} animated />
+        <Logo size={72} tagline animated />
         <h1 style={{ margin: '8px 0 0', fontSize: 26 }}>Espace administrateur</h1>
         <p style={{ margin: 0, color: 'var(--mut)', fontSize: 14 }}>Demandes de devis, inscrits et statistiques.</p>
         <label>

@@ -21,7 +21,7 @@ try {
   } else {
     let admin = await User.findOne({ email: ADMIN_EMAIL.toLowerCase() }).select('+password');
     if (!admin) {
-      admin = new User({ email: ADMIN_EMAIL, password: ADMIN_PASSWORD, name: 'Admin CYT IA' });
+      admin = new User({ email: ADMIN_EMAIL, password: ADMIN_PASSWORD, name: 'Admin CYT AI' });
       await admin.save();
       console.log(`✔ Compte admin créé : ${ADMIN_EMAIL}`);
     } else if (await admin.checkPassword(ADMIN_PASSWORD)) {

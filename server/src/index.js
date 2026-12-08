@@ -11,7 +11,7 @@ if (!process.env.JWT_SECRET) {
 
 try {
   await connectDB();
-  createApp().listen(PORT, () => console.log(`✔ API CYT IA prête sur http://localhost:${PORT}/api`));
+  createApp().listen(PORT, () => console.log(`✔ API CYT AI prête sur http://localhost:${PORT}/api`));
 } catch (err) {
   console.error('✖ Impossible de démarrer le serveur :', err.message);
   console.error('  → Vérifiez que MongoDB est lancé et que MONGODB_URI est correct dans server/.env');

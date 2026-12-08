@@ -37,7 +37,7 @@ export const STACK_COLORS = {
 };
 
 export const FAQ = [
-  ['Quels services propose CYT IA ?', 'Applications web et mobiles, sites web, IA (chatbots, agents), IoT (drones, robots), cybersécurité, DevOps et Business Intelligence.'],
+  ['Quels services propose CYT AI ?', 'Applications web et mobiles, sites web, IA (chatbots, agents), IoT (drones, robots), cybersécurité, DevOps et Business Intelligence.'],
   ['Combien coûte un projet ?', 'Chaque projet est chiffré sur mesure selon son périmètre. Envoyez-nous votre besoin et on vous prépare un devis.'],
   ['Combien de temps faut-il pour livrer ?', 'Cela dépend de la taille du projet : [DÉLAI TYPE]. On fixe un planning clair dès le départ.'],
   ['Assurez-vous le suivi après le lancement ?', '[VOTRE OFFRE DE MAINTENANCE] : monitoring, corrections et nouvelles fonctionnalités.'],

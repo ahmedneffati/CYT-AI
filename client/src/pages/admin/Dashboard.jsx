@@ -6,11 +6,11 @@ import { useAuth } from '../../context/AuthContext.jsx';
 
 const STATUSES = ['nouveau', 'contacté', 'devis envoyé', 'gagné', 'perdu'];
 const STATUS_STYLE = {
-  nouveau: ['#EAF1FF', '#1463F3'],
+  nouveau: ['var(--violet-soft)', 'var(--violet)'],
   contacté: ['#FEF3E2', '#B45309'],
   'devis envoyé': ['#F1E8FF', '#7C3AED'],
   gagné: ['#E7F7EE', '#15803D'],
-  perdu: ['#F1F2F5', '#6B7385'],
+  perdu: ['#F1F2F5', 'var(--mut)'],
 };
 const fmt = (d) => new Date(d).toLocaleString('fr-TN', { dateStyle: 'short', timeStyle: 'short' });
 
@@ -194,7 +194,7 @@ export default function Dashboard() {
     <div className="adm">
       <div className="adm-top">
         <Link to="/">
-          <Logo size={34} />
+          <Logo size={36} />
         </Link>
         <div className="adm-user">
           <span>{user?.email}</span>

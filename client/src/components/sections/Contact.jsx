@@ -82,7 +82,7 @@ export default function Contact() {
           <div className="ci">
             <div className="pp" style={{ '--d': '.3s' }}>
               <span className="i">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="#1463F3" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="var(--violet)" aria-hidden="true">
                   <path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z" />
                 </svg>
               </span>
@@ -93,7 +93,7 @@ export default function Contact() {
             </div>
             <div className="pp" style={{ '--d': '.38s' }}>
               <span className="i">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1463F3" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <rect x="3" y="5" width="18" height="14" rx="2" />
                   <path d="M3 7l9 6 9-6" />
                 </svg>
@@ -105,7 +105,7 @@ export default function Contact() {
             </div>
             <div className="pp" style={{ '--d': '.46s' }}>
               <span className="i">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1463F3" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--violet)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z" />
                   <circle cx="12" cy="9" r="2.5" />
                 </svg>
