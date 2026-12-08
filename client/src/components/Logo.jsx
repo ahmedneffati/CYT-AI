@@ -9,7 +9,7 @@ export default function Logo({ size = 40, onDark = false, animated = false }) {
       className={`lg${animated ? ' lg-anim' : ''}`}
       src={onDark ? '/cytia-logo-white.svg' : '/cytia-logo.svg'}
       alt="CYT IA"
-      style={{ height: Math.round(size * 1.1) }}
+      style={{ '--lg-h': `${Math.round(size * 1.1)}px` }}
       draggable="false"
     />
   );

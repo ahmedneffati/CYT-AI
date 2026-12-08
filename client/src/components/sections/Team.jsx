@@ -4,7 +4,7 @@ export default function Team() {
       <section className="wrap rv" id="team">
       <div className="team">
       <div>
-      <h2 className="pp" style={{ "--d": ".2s" }}>Une équipe d’experts à votre service, sans attendre.<svg style={{ position: "absolute", margin: "-26px 0 0 6px" }} width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M4 20 L12 6 M16 22 L24 12" stroke="#FF6B2C" strokeWidth="2.5" strokeLinecap="round" /></svg></h2>
+      <h2 className="pp" style={{ "--d": ".2s" }}>Une équipe d’experts à votre service, sans attendre.<svg style={{ position: "absolute", margin: "-8px 0 0 4px" }} width="28" height="24" viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M4 20 L12 6 M16 22 L24 12" stroke="#FF6B2C" strokeWidth="2.5" strokeLinecap="round" /></svg></h2>
       <p className="pp" style={{ "--d": ".35s", color: "var(--mut)", fontSize: "15px", margin: "16px 0 28px", maxWidth: "420px" }}>Développeurs, designers UI/UX, experts IA, sécurité et data : parlez directement à la bonne personne.</p>
       <a className="pill dark pp" style={{ "--d": ".5s" }} href="#contact">Parler à un expert</a>
       </div>

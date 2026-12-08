@@ -196,9 +196,9 @@ export default function Dashboard() {
         <Link to="/">
           <Logo size={34} />
         </Link>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 14 }}>
-          <span style={{ color: 'var(--mut)' }}>{user?.email}</span>
-          <button className="pill out" type="button" onClick={logout} style={{ minHeight: 38 }}>
+        <div className="adm-user">
+          <span>{user?.email}</span>
+          <button className="pill out" type="button" onClick={logout}>
             Déconnexion
           </button>
         </div>

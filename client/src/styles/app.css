@@ -1,12 +1,13 @@
 /* ===== Styles propres à la version React (logo, pages Démos, admin, 404) ===== */
 
 /* Logo CYT IA (<img>, hauteur fixée par la prop size) */
-.lg{display:block;width:auto;aspect-ratio:1200/545;flex:none;align-self:flex-start;user-select:none}
+.lg{display:block;height:var(--lg-h,44px);width:auto;aspect-ratio:1200/545;flex:none;align-self:flex-start;user-select:none}
 @keyframes lgFade{from{opacity:0}to{opacity:1}}
 .lg-anim{animation:lgFade .6s ease-out both}
 @media (prefers-reduced-motion:reduce){.lg-anim{animation:none}}
 .navbar .logo,.nb-logo{display:inline-flex;align-items:center}
 .navbar .logo .lg{align-self:center}
+@media(max-width:760px){.navbar .lg{height:36px}}
 
 /* Bouton générique */
 button.pill{border:0;cursor:pointer;font-family:Inter,sans-serif}
@@ -47,6 +48,8 @@ button.pill:disabled{opacity:.6;cursor:wait;transform:none}
 .dp-foot{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--mut)}
 .dp-foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media(max-width:1240px){.dp-more{margin:0 24px 90px}}
+/* Sous 1120px, le bloc de droite passe sous le titre : on l'aligne à gauche */
+@media(max-width:1120px){.dp-side{align-items:flex-start}.dp-flt{justify-content:flex-start}}
 @media(max-width:900px){.dp-stage{padding-right:0}.dp-stage .phm{display:none}.dp-info{grid-template-columns:1fr;margin-top:26px}.dp-card{padding:20px}}
 @media(max-width:640px){.dp-stage .brw{display:none}.dp-stage .phm{display:block;position:relative;right:auto;bottom:auto;transform:none;margin:0 auto}.dp-fts{grid-template-columns:1fr}.dp-acts .pill{flex:1 1 140px;white-space:nowrap}.dp-acts .note{margin-left:0;flex-basis:100%;text-align:center}.dp-top h1{font-size:56px}.dp-side{align-items:flex-start}.dp-flt{justify-content:flex-start}}
 
@@ -55,25 +58,29 @@ button.pill:disabled{opacity:.6;cursor:wait;transform:none}
 .mbar{width:min(1200px,100%);display:flex;align-items:center;gap:10px;color:#fff;margin-bottom:14px}
 .mbar b{font:600 17px Outfit;margin-right:auto}
 .seg{display:flex;padding:4px;border-radius:999px;background:rgba(255,255,255,.12)}
-.seg button{min-height:38px;padding:0 16px;border-radius:999px;border:0;background:none;color:#fff;font:600 13px Inter;cursor:pointer}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:0;background:none;color:#fff;font:600 13px Inter;cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .mx{width:44px;height:44px;border-radius:50%;border:0;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .mbody{flex:1;min-height:0;width:min(1200px,100%);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:4px}
 .mbody .brw{flex:none}
 .pw{position:relative;flex:none}.pw .phm{position:absolute;left:0;top:0;transform-origin:0 0}
+/* Petits écrans : titre + fermer sur la 1re ligne, bascule Ordinateur/Mobile en pleine largeur dessous */
+@media(max-width:520px){.mbar{flex-wrap:wrap;row-gap:10px}.mbar b{flex:1 1 0}.mbar .mx{order:2}.mbar .seg{order:3;flex:1 1 100%}.seg button{flex:1}}
 
 /* ===== Admin ===== */
 .adm{min-height:100vh;background:var(--ice);font-family:Inter,sans-serif}
 .adm-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 28px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.adm-user{display:flex;align-items:center;gap:12px;font-size:14px}
+.adm-user span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .adm-main{max-width:1240px;margin:0 auto;padding:28px}
 .adm-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
 .kpi{padding:18px 20px;border-radius:18px;background:#fff;border:1px solid var(--line)}
 .kpi b{display:block;font:700 30px Outfit}.kpi span{font-size:13px;color:var(--mut)}
 .adm-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.adm-bar input,.adm-bar select{min-height:42px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font:15px Inter;background:#fff}
+.adm-bar input,.adm-bar select{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font:16px Inter;background:#fff}
 .adm-bar input{flex:1 1 220px}
 .adm-tabs{display:flex;gap:6px;margin-bottom:16px}
-.adm-tabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px Inter;cursor:pointer}
+.adm-tabs button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px Inter;cursor:pointer}
 .adm-tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tbl{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .tbl th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:12px 14px;background:#FAFBFD;border-bottom:1px solid var(--line)}
@@ -81,14 +88,16 @@ button.pill:disabled{opacity:.6;cursor:wait;transform:none}
 .tbl tr:last-child td{border-bottom:0}
 .tbl td small{display:block;color:var(--mut);font-size:12px}
 .tbl .msg{max-width:360px;color:#3A4254}
-.tbl select{min-height:36px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px;font:13px Inter}
+.tbl select{min-height:36px;border-radius:10px;border:1.5px solid var(--line);padding:0 8px;font:16px Inter}
 .st-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600}
-.btn-del{border:0;background:none;color:#DC2626;cursor:pointer;font:600 13px Inter;padding:6px}
+.btn-del{min-height:44px;border:0;background:none;color:#DC2626;cursor:pointer;font:600 13px Inter;padding:0 8px}
 .adm-empty{padding:40px;text-align:center;color:var(--mut);background:#fff;border-radius:18px;border:1px dashed var(--line)}
 .pager{display:flex;gap:8px;justify-content:flex-end;align-items:center;margin-top:14px;font-size:14px}
-.pager button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.pager button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .pager button:disabled{opacity:.4;cursor:default}
-@media(max-width:760px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px}.tbl td{border:0;padding:4px 6px}.adm-main{padding:16px}}
+/* Tableau des demandes : une carte par demande sous 900px (6 colonnes trop serrées sur tablette) */
+@media(max-width:900px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px}.tbl tr+tr{border-top:1px solid var(--line)}.tbl td{border:0;padding:4px 6px}.tbl .msg{max-width:none}}
+@media(max-width:760px){.adm-main{padding:16px}.adm-top{padding:12px 16px}.adm-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kpi:last-child:nth-child(odd){grid-column:1/-1}}
 
 .login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 30% 20%,#1B2B57 0,#0B1020 62%);padding:20px}
 .login form{width:min(420px,100%);padding:34px;border-radius:24px;background:#fff;display:flex;flex-direction:column;gap:14px}
